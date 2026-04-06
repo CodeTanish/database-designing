@@ -1,0 +1,227 @@
+Table customers {
+  customers_id serial [pk]
+  customers_name varchar [not null]
+  email varchar [not null]
+  phone varchar [not null]
+  address text [not null, unique]
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+Table product {
+  product_id serial [pk]
+  product_name varchar [not null]
+  product_price int [not null]
+  product_quatity int [not null]
+  isDiscount boolean [default: false]
+
+  customers_id int [not null, ref: <> customers.customers_id]
+
+  checks {
+    `product_price > 0`
+  }
+
+  checks {
+    `product_quantity > 0`
+  }
+
+  checks {
+    `discount = true` [name: 'discounted price']
+  }
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+Table cart {
+  cart_id serial [pk, ref: - customers.customers_id]
+  customers_id int
+  total_no_item int
+  grand_total decimal(10, 2)
+
+  checks {
+    `total_no_item > 0 and total_no_item < product_quantity`
+  }
+
+  checks {
+    `grand_total > 0`
+  }
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+Table cart_items {
+  cart_item_id serial [pk]
+  cart_id int [not null, ref: > cart.cart_id]
+  product_id int [not null, ref: > product.product_id]
+  quantity int [not null]
+  price decimal(10,2) [not null]
+
+  checks {
+    `quantity > 0`
+  }
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+table order {
+  order_id serial [pk]
+  cart_id int
+  customers_id int
+  quantity int
+  total decimal(10, 2)
+  status order_Status [default: 'waiting']
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+enum order_Status {
+  processed
+  waiting
+  cancel
+}
+
+table payment {
+  payment_id serial [pk]
+  customers_id int [ref: - customers.customers_id]
+  seller_id int [ref: - seller.seller_id]
+  order_id int [ref: - order.order_id]
+  grand_total decimal(10, 2)
+  actual_amount decimal(10, 2)
+  status payment_Status [default: 'waiting']
+  payment_mode varchar
+  payed_At timestamp
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+enum payment_Status {
+  success
+  failed
+  waiting
+}
+
+table shipping {
+  shipping_id serial [pk]
+  customers_id int [ref: - customers.customers_id]
+  seller_id int [ref: - seller.seller_id]
+  order_id int [ref: - order.order_id]
+  address_from text
+  address_to text
+  parcel_out timestamp
+  delievered_At timestamp
+  delievered_partnerName varchar
+  status shipping_Status [default: 'delievered']
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+enum shipping_Status {
+  delievered
+  cancel
+}
+
+table cart_history {
+  cart_id int
+  customers_id int [ref: > customers.customers_id]
+  seller_id int [ref: > seller.seller_id]
+  order_id int [ref: > order.order_id]
+  cart_history_Status cart_history_Status [default: 'working']
+  grand_total decimal(10, 2)
+  actual_amount decimal(10, 2)
+  createAt timestamp
+  updateAt timestamp
+}
+
+enum cart_history_Status {
+  working
+  processed
+}
+
+table payment_history {
+  payment_id int
+  customers_id int [ref: > customers.customers_id]
+  seller_id int [ref: > seller.seller_id]
+  order_id int [ref: > order.order_id]
+  status payment_history_Status [default: 'success']
+  payment_mode varchar
+  grand_total decimal(10, 2)
+  actual_amount decimal(10, 2)
+  createAt timestamp
+  updateAt timestamp
+}
+
+enum payment_history_Status {
+  success
+  failed
+}
+
+
+table shipping_history {
+  shipping_id int
+  customers_id int [ref: > customers.customers_id]
+  seller_id int [ref: > seller.seller_id]
+  order_id int [ref: > order.order_id]
+  status shipping_history_Status [default: 'delievered']
+  address_from text
+  address_to text
+  createAt timestamp
+  updateAt timestamp
+}
+
+enum shipping_history_Status {
+  delievered
+  cancel
+}
+
+table inventory {
+  inventory_id serial [pk]
+  inventory_owner_name varchar [not null]
+  total_number_product int [not null, default: 0]
+  product_id int [ref: <> product.product_id]
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+table user {
+  user_id serial [pk]
+  user_name varchar
+  email varchar [not null]
+  phone varchar [not null]
+  address text [not null, unique]
+  password_hash varchar
+  token varchar
+  role role [default: 'customer']
+  customer_id int [ref: > customers.customers_id]
+  seller_id int [ref: > seller.seller_id]
+
+  checks {
+    `role = 'customer'` [name: 'customer']
+    `role = 'seller'` [name: 'seller']
+  }
+
+  createAt timestamp
+  updateAt timestamp
+}
+
+enum role {
+  customer
+  seller
+}
+
+table seller {
+  seller_id serial [pk]
+  seller_name varchar
+  email varchar
+  inventory_id int [ref: <> inventory.inventory_id]
+  phone varchar
+  address text [not null]
+
+}
