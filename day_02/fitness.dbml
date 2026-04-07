@@ -78,6 +78,7 @@ table payment {
     payment_id serial [pk]
     client_id integer [ref: - client.client_id]
     seller_id integer
+    subscription_id integer [ref: - subscription.subsciption_id]
     amount decimal(10, 2)
     payment_date date
     payment_method payment_method_type [default: 'online_payment']
@@ -98,6 +99,7 @@ table payent_history {
     payment_id integer [ref: > payment.payment_id]
     client_id integer [ref: > client.client_id]
     seller_id integer
+    subscription_id integer [ref: > subscription.subsciption_id]
     amount decimal(10, 2)
     payment_date date
     payment_method payment_method_type [default: 'online_payment']
