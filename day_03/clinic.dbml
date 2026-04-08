@@ -1,0 +1,193 @@
+table users {
+    users_id serial [pk]
+    username varchar
+    email varchar
+    phone varchar
+    role user_role [default: `patient`]
+    password varchar
+    token varchar
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}
+
+enum user_role {
+    patient
+    docter
+}
+
+table patient {
+    patient_id serial [pk]
+    user_id int [ref: <> users.users_id]
+    name varchar
+    address varchar
+    blood_group varchar
+    phone varchar
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}
+
+table docker {
+    docker_id serial [pk]
+    user_id int [ref: <> users.users_id]
+    name varchar
+    address varchar
+    phone varchar
+    isSpecialist bool [default: `false`]
+    speciality varchar [default: `null`]
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+
+    checks {
+        `isSpecialist = true` [name: 'speciality = value']
+    }
+}
+
+
+table hospital {
+    hospital_id serial [pk]
+    docker_id int [ref: <> docker.docker_id]
+    name varchar
+    address varchar
+    phone varchar
+    department_list varchar
+
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}
+
+
+table prescription {
+    prescription_id serial [pk]
+    patient_id int [ref: - patient.patient_id]
+    docker_id int 
+    prescription_detail text
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}   
+
+table prescription_history {
+    prescription_history_id serial [pk]
+    prescription_id int [ref: > patient.patient_id] 
+    patient_id int 
+    docker_id int 
+    prescription_detail text
+}
+
+table diagnostics{
+    diagnostics_id serial [pk]
+    patient_id int [ref: - patient.patient_id]
+    docker_id int
+    report_id int
+    diagnostics_detail text
+
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}
+
+table diagnostics_history {
+    diagnostics_history_id serial [pk]
+    diagnostics_id int [ref: > patient.patient_id] 
+    patient_id int 
+    docker_id int 
+    diagnostics_detail text
+    report_id int
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}
+
+table appointment {
+    appointment_id serial [pk]
+    
+    patient_id int [ref: - patient.patient_id]
+    docker_id int
+
+    appointment_mode appointment_mode [default: `offline`]
+    number_of_patient_visit int [default: `0`]
+    appointment_detail text
+    appointment_date date
+    appointment_time time
+
+    medical_record_id int
+
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+
+    checks {
+        `if (appointment_mode = offine)` [name: 'number_of_patient_visit += 1']
+    }
+}
+
+enum appointment_mode {
+    offline
+    online
+}
+
+table appointment_history {
+    appointment_history_id serial [pk]
+    appointment_id serial [pk, ref: > patient.patient_id]
+
+    patient_id int
+    docker_id int
+
+    appointment_mode appointment_mode [default: `offline`]
+    number_of_patient_visit int [default: `0`]
+    appointment_detail text
+    appointment_date date
+    appointment_time time
+
+    medical_record_id int
+
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+
+    checks {
+        `if (appointment_mode = offine)` [name: 'number_of_patient_visit += 1']
+    }
+}
+
+table medical_record {
+    medical_record_id serial [pk]
+    patient_id int [ref: <> patient.patient_id]
+    docker_id int
+    prescription_id int
+    diagnostics_id int
+    report_id int
+
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}
+
+table payment {
+    payment_id serial [pk]
+    patient_id int [ref: - patient.patient_id]
+    appointment_id int
+    amount int
+
+    payment_mode payment_mode [default: `cash`]
+    payment_status payment_status [default: `failed`]
+    
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}
+
+enum payment_mode {
+    cash
+    online
+    bank_transfer
+}
+
+enum payment_status {
+    success
+    failed
+}
+
+table payment_history {
+    payment_history_id serial [pk]
+    payment_id int [ref: > patient.patient_id]
+    amount int
+    payment_mode payment_mode
+    payment_status payment_status [default: `success`]
+
+    create_at timestamp [default: `now()`]
+    update_at timestamp [default: `now()`]
+}

@@ -1,0 +1,333 @@
+{
+  "version": "1.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "detailLevel": "All",
+  "tablePositions": [
+    {
+      "name": "user",
+      "schemaName": "public",
+      "x": 12,
+      "y": 12
+    },
+    {
+      "name": "client",
+      "schemaName": "public",
+      "x": 468.30859375,
+      "y": 12
+    },
+    {
+      "name": "seller",
+      "schemaName": "public",
+      "x": 468.30859375,
+      "y": 282
+    },
+    {
+      "name": "subscription",
+      "schemaName": "public",
+      "x": 984.0107421875,
+      "y": 12
+    },
+    {
+      "name": "consultation",
+      "schemaName": "public",
+      "x": 984.0107421875,
+      "y": 746
+    },
+    {
+      "name": "payment",
+      "schemaName": "public",
+      "x": 1613.06591796875,
+      "y": 53
+    },
+    {
+      "name": "payent_history",
+      "schemaName": "public",
+      "x": 2218.42529296875,
+      "y": 12
+    },
+    {
+      "name": "group_training",
+      "schemaName": "public",
+      "x": 984.0107421875,
+      "y": 1350
+    },
+    {
+      "name": "group_details",
+      "schemaName": "public",
+      "x": 1613.06591796875,
+      "y": 420
+    },
+    {
+      "name": "personal_trainer",
+      "schemaName": "public",
+      "x": 984.0107421875,
+      "y": 1048
+    },
+    {
+      "name": "fitnesstracker",
+      "schemaName": "public",
+      "x": 984.0107421875,
+      "y": 411
+    }
+  ],
+  "tableGroupCollapseStates": [],
+  "stickyNoteLayouts": [],
+  "referencePaths": [
+    {
+      "firstFieldNames": [
+        "user_id"
+      ],
+      "firstTableName": "user",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "client",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "user_id"
+      ],
+      "firstTableName": "user",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "seller",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "client_id"
+      ],
+      "firstTableName": "client",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "client_id"
+      ],
+      "secondTableName": "subscription",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "seller_id"
+      ],
+      "firstTableName": "seller",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "seller_id"
+      ],
+      "secondTableName": "subscription",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "client_id"
+      ],
+      "firstTableName": "client",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "client_id"
+      ],
+      "secondTableName": "consultation",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "seller_id"
+      ],
+      "firstTableName": "seller",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "seller_id"
+      ],
+      "secondTableName": "consultation",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "client_id"
+      ],
+      "firstTableName": "client",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "client_id"
+      ],
+      "secondTableName": "payment",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "subsciption_id"
+      ],
+      "firstTableName": "subscription",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "subscription_id"
+      ],
+      "secondTableName": "payment",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "payment_id"
+      ],
+      "firstTableName": "payment",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "payment_id"
+      ],
+      "secondTableName": "payent_history",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "client_id"
+      ],
+      "firstTableName": "client",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "client_id"
+      ],
+      "secondTableName": "payent_history",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "subsciption_id"
+      ],
+      "firstTableName": "subscription",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "subscription_id"
+      ],
+      "secondTableName": "payent_history",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "seller_id"
+      ],
+      "firstTableName": "seller",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "seller_id"
+      ],
+      "secondTableName": "group_training",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "trainer_id"
+      ],
+      "firstTableName": "group_training",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "group_id"
+      ],
+      "secondTableName": "group_details",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "client_id"
+      ],
+      "firstTableName": "client",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "client_id"
+      ],
+      "secondTableName": "group_details",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "seller_id"
+      ],
+      "firstTableName": "seller",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "seller_id"
+      ],
+      "secondTableName": "personal_trainer",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "client_id"
+      ],
+      "firstTableName": "client",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "client_id"
+      ],
+      "secondTableName": "personal_trainer",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "client_id"
+      ],
+      "firstTableName": "client",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "client_id"
+      ],
+      "secondTableName": "fitnesstracker",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    }
+  ]
+}
