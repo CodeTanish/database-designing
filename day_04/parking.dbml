@@ -1,0 +1,96 @@
+table owner {
+  owner_id serial [pk]
+  owner_name varchar
+  owner_email varchar
+  owner_password varchar
+  owner_address varchar
+  owner_phone varchar
+  owner_identity_card varchar
+
+  create_at timestamp [default: `now()`]
+  update_at timestamp [default: `now()`]
+}
+
+table vehicle {
+  vehicle_id serial [pk, ref: - owner.owner_id]
+  owner_id int
+  vehicle_type varchar
+  vehicle_licence_number varchar
+  vehicle_model varchar
+  vehicle_color varchar
+  vehicle_enter_time timestamp
+  vehicle_exit_time timestamp [default: 'null']
+  is_special boolean [default: 'false']
+
+  checks {
+    `is_vehicle_id in (guest, cosplayer, vip, creator, staff member)` [name: 'allocat space in special parking zone']
+  }
+
+  create_at timestamp [default: `now()`]
+  update_at timestamp [default: `now()`]
+}
+
+table parking {
+  parking_id serial [pk]
+  parking_zone zone [default: 'null']
+  vehicle_id int [ref: > vehicle.vehicle_id]
+  owner_id int
+  parking_space text
+  checks {
+    `is_vehicle_id in (guest, cosplayer, vip, creator, staff member)` [name: 'allocat space in special parking zone']
+  }
+
+  create_at timestamp [default: `now()`]
+  update_at timestamp [default: `now()`]
+}
+
+enum zone {
+  two_vehicle
+  four_vehicle
+  EV
+  suv
+  special
+}
+
+table parking_zone {
+  parking_zone_id serial [pk]
+  parking_id int [ref: > parking.parking_id]
+  parking_zone zone
+  total_space int
+  remaining_space int
+  is_space_available boolean [default: 'true']
+  prices int
+
+  is_special boolean [default: 'false']
+
+  create_at timestamp [default: `now()`]
+  update_at timestamp [default: `now()`]
+}
+
+table payment {
+  payment_id serial [pk, ref: - owner.owner_id]
+  owner_id int 
+  vehicle_id int
+  payment_Status payment_status [default: 'pending']
+  payment_mode payment_mode [default: 'cash']
+  payment_amount int
+  vehicle_enter_time timestamp
+  vehicle_exit_time timestamp
+  total_time int
+
+
+  create_at timestamp
+  update_at timestamp
+}
+
+enum payment_status {
+  failed
+  success
+  pending
+}
+
+enum payment_mode {
+  cash
+  card
+  online
+}

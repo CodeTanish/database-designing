@@ -1,0 +1,102 @@
+{
+  "version": "1.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "detailLevel": "All",
+  "tablePositions": [
+    {
+      "name": "owner",
+      "schemaName": "public",
+      "x": 12,
+      "y": 12
+    },
+    {
+      "name": "vehicle",
+      "schemaName": "public",
+      "x": 12,
+      "y": 286
+    },
+    {
+      "name": "parking",
+      "schemaName": "public",
+      "x": 12,
+      "y": 688
+    },
+    {
+      "name": "parking_zone",
+      "schemaName": "public",
+      "x": 12,
+      "y": 962
+    },
+    {
+      "name": "payment",
+      "schemaName": "public",
+      "x": 12,
+      "y": 1332
+    }
+  ],
+  "tableGroupCollapseStates": [],
+  "stickyNoteLayouts": [],
+  "referencePaths": [
+    {
+      "firstFieldNames": [
+        "owner_id"
+      ],
+      "firstTableName": "owner",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "vehicle_id"
+      ],
+      "secondTableName": "vehicle",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "vehicle_id"
+      ],
+      "firstTableName": "vehicle",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "vehicle_id"
+      ],
+      "secondTableName": "parking",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "parking_id"
+      ],
+      "firstTableName": "parking",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "parking_id"
+      ],
+      "secondTableName": "parking_zone",
+      "secondSchemaName": "public",
+      "secondRelation": "*",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "owner_id"
+      ],
+      "firstTableName": "owner",
+      "firstSchemaName": "public",
+      "firstRelation": "1",
+      "secondFieldNames": [
+        "payment_id"
+      ],
+      "secondTableName": "payment",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    }
+  ]
+}
