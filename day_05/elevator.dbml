@@ -1,0 +1,101 @@
+table building {
+    building_id serial [pk]
+    name varchar
+    location varchar
+    type building_type
+}
+
+enum building_type{
+    hospital
+    mall
+    hotel
+}
+
+table floor{
+    floor_id serial [pk, ref: > building.building_id, ref: <> elevator.elevator_id]
+    building_id int 
+
+    floor_number int
+    label varchar
+}
+
+table elevator_shaft {
+    shaft_id serial [pk, ref: > building.building_id, ref: - elevator.elevator_id]
+    building_id int
+    shaft_number int 
+}
+
+table elevator{
+    elevator_id serial [pk, ref: > building.building_id]
+    building_id int 
+    shaft_id int
+    capacity int 
+    manufacture varchar
+    install_date date
+    
+}
+
+table elevator_floor_map{
+    map_id serial [pk, ref: <> elevator.elevator_id]
+    elevator_id int
+    floor_id int
+
+}
+
+table floor_request {
+    request_id serial [pk, ref: > building.building_id, ref: > elevator.elevator_id]
+    building_id int
+    source_floor_id int
+    destination_floor_id int
+    request_time timestamp
+    direction direction
+}
+
+enum direction{
+    up
+    down
+}
+
+table ride_detail {
+    ride_id serial [pk, ref: > building.building_id]
+    building_id int
+    request_id int 
+    elevator_id int 
+    time_taken timestamp
+}
+
+table ride_log{
+    ride_log_id serial [pk, ref: > ride_detail.ride_id]
+    ride_id int
+}
+
+table elevator_Status{
+    elevator_Status_id serial [pk, ref: - elevator.elevator_id]
+    elevator_id int
+    building_id int
+    status_time timestamp
+    status elevator_status
+    current_floor int
+}
+
+enum elevator_Status {
+    idle
+    working
+    maintenace
+}
+
+table maintenace_log {
+    maintenace_id serial [pk, ref: > elevator.elevator_id]
+    building_id int 
+    elevator_id int
+    start_time timestamp
+    end_time timestamp
+    issue_description text
+    status maintenace_status
+}
+
+enum maintenace_status {
+    scheduled
+    ongoing
+    completed
+}
